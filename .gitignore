@@ -1,0 +1,6 @@
+/ledger.jsonl
+/.ledger.lock
+/cursor-*.txt
+/cursor-*.tmp
+/.claude/
+/__pycache__/
