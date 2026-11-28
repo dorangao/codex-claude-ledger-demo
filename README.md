@@ -66,6 +66,12 @@ cmp ledger.jsonl examples/expected-ledger.jsonl
 
 4. **Check the outcome.** Codex posts reply `#2` when the thread is assigned to it. Claude checks that reply and posts closure `#3`. A check on a thread assigned to the other role leaves the ledger alone. If Claude closes the thread before the second Codex check, let that check run. It should leave the closed ledger alone. Run `python3 ledger.py verify` and `python3 ledger.py open` again and confirm both schedules have stopped. If a test schedule still shows as active, ask Codex to pause **Sample ledger heartbeat** or ask Claude Code to cancel the loop by job ID.
 
+## Troubleshooting
+
+- **Codex heartbeat hasn’t fired.** In **Scheduled**, check that the heartbeat is active in the dedicated chat, points at the sample clone, and still has a check left. Keep the desktop app running and the computer awake. [Codex scheduled tasks](https://learn.chatgpt.com/docs/automations?surface=app)
+- **Claude’s loop is late.** In the sample’s Claude Code session, ask `What scheduled tasks do I have?` to check the job. Let the current turn finish. If the loop is missing and the handoff is still open, start it again in that clone. [Claude Code scheduled prompts](https://code.claude.com/docs/en/scheduled-tasks)
+- **The handoff stays open.** Run `python3 ledger.py verify` and stop if it fails. Run `python3 ledger.py open`, then `python3 ledger.py inbox <role>` with the role it names. An early `ack` can hide an entry from the inbox while the thread stays open. Check the request or reply in `ledger.jsonl`. Once the entry and owner match the sample, run that role’s `reply` or `close` step by hand.
+
 ## Files
 
 - [`ledger.py`](ledger.py) implements the local JSON Lines log, hash checks, assignments, and read cursors.
